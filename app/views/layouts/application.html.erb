@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Rails Blog App" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Rails Blog App">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <div class="min-h-screen bg-slate-50">
+      <nav class="border-b border-slate-200 bg-white">
+        <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+          <%= link_to "Rails Blog", root_path, class: "text-lg font-semibold text-slate-900" %>
+          <div class="flex items-center gap-3 text-sm font-medium">
+            <% if user_signed_in? %>
+              <span class="text-slate-600"><%= current_user.email %></span>
+              <%= link_to "Edit account", edit_user_registration_path, class: "rounded-md bg-slate-200 px-3 py-2 text-slate-700 hover:bg-slate-300" %>
+              <%= button_to "Log out", destroy_user_session_path, method: :delete, class: "rounded-md bg-red-600 px-3 py-2 text-white hover:bg-red-500" %>
+            <% else %>
+              <%= link_to "Sign up", new_user_registration_path, class: "rounded-md bg-slate-200 px-3 py-2 text-slate-700 hover:bg-slate-300" %>
+              <%= link_to "Log in", new_user_session_path, class: "rounded-md bg-blue-600 px-3 py-2 text-white hover:bg-blue-500" %>
+            <% end %>
+          </div>
+        </div>
+      </nav>
+
+      <main class="mx-auto max-w-5xl px-5 py-8">
+        <% if notice.present? %>
+          <p class="mb-5 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-emerald-700"><%= notice %></p>
+        <% end %>
+        <% if alert.present? %>
+          <p class="mb-5 rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-rose-700"><%= alert %></p>
+        <% end %>
+        <%= yield %>
+      </main>
+    </div>
+  </body>
+</html>
